@@ -1,0 +1,120 @@
+﻿{
+  "info": {
+    "name": "Assignment 1 - Events API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET Info",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/"
+      }
+    },
+    {
+      "name": "GET Events (filter city)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/events?city=Astana"
+      }
+    },
+    {
+      "name": "GET Event by ID",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/events/11111111-1111-4111-8111-111111111101"
+      }
+    },
+    {
+      "name": "POST Create Event",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Postman Event\",\n  \"city\": \"Astana\",\n  \"date\": \"2026-12-30\",\n  \"capacity\": 100\n}"
+        },
+        "url": "http://localhost:3000/api/events"
+      }
+    },
+    {
+      "name": "PUT Replace Event",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Replaced Event\",\n  \"city\": \"Almaty\",\n  \"date\": \"2026-12-31\",\n  \"capacity\": 150\n}"
+        },
+        "url": "http://localhost:3000/api/events/11111111-1111-4111-8111-111111111101"
+      }
+    },
+    {
+      "name": "PATCH Update Event",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"capacity\": 250\n}"
+        },
+        "url": "http://localhost:3000/api/events/11111111-1111-4111-8111-111111111101"
+      }
+    },
+    {
+      "name": "DELETE Event",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:3000/api/events/11111111-1111-4111-8111-111111111105"
+      }
+    },
+    {
+      "name": "ERR Invalid JSON (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{broken json"
+        },
+        "url": "http://localhost:3000/api/events"
+      }
+    },
+    {
+      "name": "ERR Validation Failed (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"\",\n  \"capacity\": -5\n}"
+        },
+        "url": "http://localhost:3000/api/events"
+      }
+    },
+    {
+      "name": "ERR Not Found (404)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/events/non-existent-id"
+      }
+    },
+    {
+      "name": "ERR Method Not Allowed (405)",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:3000/api/events"
+      }
+    }
+  ]
+}
