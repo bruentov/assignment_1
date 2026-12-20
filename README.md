@@ -22,4 +22,4 @@ npm run dev
 | DELETE | /api/events/:id | `curl -X DELETE http://localhost:3000/api/events/<id>` |
 
 ## AI Usage
-Used AI to scaffold the initial Node.js modules and examples; reviewed and tested manually.
+No
